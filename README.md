@@ -60,8 +60,11 @@ Run as **root on the Proxmox host**:
 ```bash
 git clone https://github.com/derMischka81/ProxmoxWebSummaryAddon.git /root/ProxmoxWebSummaryAddon
 cd /root/ProxmoxWebSummaryAddon
+chmod +x install.sh uninstall.sh
 ./install.sh
 ```
+
+`chmod +x` makes the scripts executable. This is needed if you downloaded the files as a ZIP or copied them without their permissions; after `git clone` they are usually executable already. Alternatively, run them with `bash install.sh`. The APT hook requires `install.sh` to stay executable, otherwise it skips silently.
 
 The files are used directly from this folder; keep it, because the APT hook (see below) refers to it. You can clone to any other location as well.
 

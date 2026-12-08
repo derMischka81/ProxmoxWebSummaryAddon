@@ -60,8 +60,11 @@ Als **root auf dem Proxmox-Host** ausführen:
 ```bash
 git clone https://github.com/derMischka81/ProxmoxWebSummaryAddon.git /root/ProxmoxWebSummaryAddon
 cd /root/ProxmoxWebSummaryAddon
+chmod +x install.sh uninstall.sh
 ./install.sh
 ```
+
+`chmod +x` macht die Skripte ausführbar. Das ist nötig, wenn du die Dateien als ZIP heruntergeladen oder ohne ihre Rechte kopiert hast; nach `git clone` sind sie meist schon ausführbar. Alternativ startest du sie mit `bash install.sh`. Der APT-Hook setzt voraus, dass `install.sh` ausführbar bleibt, sonst überspringt er die Neuinstallation stillschweigend.
 
 Die Dateien werden direkt aus diesem Ordner verwendet. Lass ihn bestehen, denn der APT-Hook (siehe unten) greift darauf zu. Du kannst auch an einen anderen Ort klonen.
 
