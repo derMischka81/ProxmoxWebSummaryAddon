@@ -118,3 +118,5 @@ Dies ist eine inoffizielle Änderung der Proxmox-VE-Weboberfläche und steht in 
 ## Lizenz
 
 [MIT](LICENSE)
+
+🥙 [paypal.me/dermischka](https://paypal.me/dermischka)

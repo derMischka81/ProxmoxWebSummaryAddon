@@ -118,3 +118,5 @@ This is an unofficial modification of the Proxmox VE web UI and is not affiliate
 ## License
 
 [MIT](LICENSE)
+
+🥙 [paypal.me/dermischka](https://paypal.me/dermischka)
