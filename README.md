@@ -63,32 +63,41 @@ cd /root/ProxmoxWebSummaryAddon
 ./install.sh
 ```
 
+The files are used directly from this folder; keep it, because the APT hook (see below) refers to it. You can clone to any other location as well.
+
 Then reload the web UI with **Ctrl+F5** and open *Datacenter → your node → Summary*.
 
 Tip: with *Summary columns: 1* (user menu at the top right → My Settings) the charts are stacked vertically at full width.
 
 ### What `install.sh` does
 
-1. Copies the files to `/root/pve-cpu-by-guest/` (a permanent copy that survives updates)
-2. Installs `cpu-by-guest.js` to `/usr/share/pve-manager/js/`
-3. Adds **one line** to `/usr/share/pve-manager/index.html.tpl` that loads the script, with a version parameter so browsers fetch the new version
-4. Creates an APT hook (`/etc/apt/apt.conf.d/99pve-cpu-by-guest`) that re-applies step 3 after each package update, because `pve-manager` updates overwrite the template
-5. Restarts `pveproxy`
+1. Installs `cpu-by-guest.js` to `/usr/share/pve-manager/js/`
+2. Adds **one line** to `/usr/share/pve-manager/index.html.tpl` that loads the script, with a version parameter so browsers fetch the new version
+3. Creates an APT hook (`/etc/apt/apt.conf.d/99pve-cpu-by-guest`) that runs `install.sh` from this folder after each package update, because `pve-manager` updates overwrite the template
+4. Restarts `pveproxy`
 
-Running the script again is safe. To update, replace the files and run `./install.sh` again.
+Running the script again is safe. If you move the folder, run `./install.sh` again from the new location; the hook is updated automatically.
+
+### Update
+
+```bash
+cd /root/ProxmoxWebSummaryAddon
+git pull
+./install.sh
+```
 
 ## Uninstall
 
 ```bash
-/root/pve-cpu-by-guest/uninstall.sh
+/root/ProxmoxWebSummaryAddon/uninstall.sh
 ```
 
-This removes the template line, the JS file, the APT hook and `/root/pve-cpu-by-guest/`, and then restarts `pveproxy`.
+This removes the template line, the JS file and the APT hook, and then restarts `pveproxy`. Afterwards you can delete the folder (`rm -rf /root/ProxmoxWebSummaryAddon`).
 
 ## Troubleshooting
 
 - **Charts don't appear:** Reload with Ctrl+F5. Open the browser console (F12); all messages from the add-on start with `[cpu-by-guest]`.
-- **Gone after an update:** Check that the hook exists (`ls /etc/apt/apt.conf.d/99pve-cpu-by-guest`), or simply run `/root/pve-cpu-by-guest/install.sh` again.
+- **Gone after an update:** Check that the hook exists (`ls /etc/apt/apt.conf.d/99pve-cpu-by-guest`), or simply run `/root/ProxmoxWebSummaryAddon/install.sh` again.
 - **Web UI misbehaves:** Run `uninstall.sh`. Everything is back to the original state, and please open an issue with the console output.
 
 ## Files

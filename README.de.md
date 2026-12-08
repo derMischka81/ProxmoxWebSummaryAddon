@@ -63,32 +63,41 @@ cd /root/ProxmoxWebSummaryAddon
 ./install.sh
 ```
 
+Die Dateien werden direkt aus diesem Ordner verwendet. Lass ihn bestehen, denn der APT-Hook (siehe unten) greift darauf zu. Du kannst auch an einen anderen Ort klonen.
+
 Danach die Weboberfläche mit **Strg+F5** neu laden und *Datacenter → dein Node → Übersicht* öffnen.
 
 Tipp: Mit *Summary columns: 1* (Benutzermenü oben rechts → My Settings) stehen die Diagramme in voller Breite untereinander.
 
 ### Was `install.sh` macht
 
-1. Kopiert die Dateien nach `/root/pve-cpu-by-guest/` (dauerhafte Kopie, die Updates übersteht)
-2. Installiert `cpu-by-guest.js` nach `/usr/share/pve-manager/js/`
-3. Fügt **eine Zeile** in `/usr/share/pve-manager/index.html.tpl` ein, die das Skript lädt, mit Versionsparameter, damit der Browser die neue Version holt
-4. Legt einen APT-Hook an (`/etc/apt/apt.conf.d/99pve-cpu-by-guest`), der Schritt 3 nach jedem Paket-Update wiederholt, weil Updates von `pve-manager` die Vorlage überschreiben
-5. Startet `pveproxy` neu
+1. Installiert `cpu-by-guest.js` nach `/usr/share/pve-manager/js/`
+2. Fügt **eine Zeile** in `/usr/share/pve-manager/index.html.tpl` ein, die das Skript lädt, mit Versionsparameter, damit der Browser die neue Version holt
+3. Legt einen APT-Hook an (`/etc/apt/apt.conf.d/99pve-cpu-by-guest`), der nach jedem Paket-Update `install.sh` aus diesem Ordner ausführt, weil Updates von `pve-manager` die Vorlage überschreiben
+4. Startet `pveproxy` neu
 
-Mehrfaches Ausführen ist unbedenklich. Zum Aktualisieren die Dateien ersetzen und `./install.sh` erneut ausführen.
+Mehrfaches Ausführen ist unbedenklich. Wenn du den Ordner verschiebst, führe `./install.sh` am neuen Ort erneut aus; der Hook wird automatisch angepasst.
+
+### Aktualisieren
+
+```bash
+cd /root/ProxmoxWebSummaryAddon
+git pull
+./install.sh
+```
 
 ## Deinstallation
 
 ```bash
-/root/pve-cpu-by-guest/uninstall.sh
+/root/ProxmoxWebSummaryAddon/uninstall.sh
 ```
 
-Entfernt die Zeile in der Vorlage, die JS-Datei, den APT-Hook und `/root/pve-cpu-by-guest/` und startet danach `pveproxy` neu.
+Entfernt die Zeile in der Vorlage, die JS-Datei und den APT-Hook und startet danach `pveproxy` neu. Anschließend kann der Ordner gelöscht werden (`rm -rf /root/ProxmoxWebSummaryAddon`).
 
 ## Fehlersuche
 
 - **Diagramme erscheinen nicht:** Mit Strg+F5 neu laden. Browser-Konsole öffnen (F12); alle Meldungen der Erweiterung beginnen mit `[cpu-by-guest]`.
-- **Nach einem Update verschwunden:** Prüfen, ob der Hook existiert (`ls /etc/apt/apt.conf.d/99pve-cpu-by-guest`), oder einfach `/root/pve-cpu-by-guest/install.sh` erneut ausführen.
+- **Nach einem Update verschwunden:** Prüfen, ob der Hook existiert (`ls /etc/apt/apt.conf.d/99pve-cpu-by-guest`), oder einfach `/root/ProxmoxWebSummaryAddon/install.sh` erneut ausführen.
 - **Weboberfläche verhält sich seltsam:** `uninstall.sh` ausführen. Danach ist alles im Originalzustand. Bitte ein Issue mit der Konsolenausgabe eröffnen.
 
 ## Dateien
